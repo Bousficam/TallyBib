@@ -117,6 +117,14 @@ instruction for each column individually and confirms its
 interpretation before moving on - so the template always ends up
 matched to your review, not the default set.
 
+**Already have your own template?** Skip the co-design entirely -
+point `/extractor-table` straight at your `.xlsx`/`.csv` (with or
+without instructions already filled in). It reads every column,
+infers what it can (type, whether a categorical is strict or open,
+the allowed values), and shows you the result split into what it's
+confident about vs. what needs your input, one targeted question per
+ambiguous column - before extracting a single cell.
+
 ## How extraction works
 
 **Template format (2-row Excel/CSV)**:
