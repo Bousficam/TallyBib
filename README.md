@@ -18,14 +18,6 @@ Extraction is the reliable, primary use case; screening is optional
 and can be skipped entirely if you already know which articles to
 extract from.
 
-This is a fork of the "Extractor side" of
-[GraphBib](https://github.com/Bousficam/GraphBib), split into its own
-repo so the systematic-review tooling can be run and shared
-independently of the wiki/knowledge-graph agent. It forks (does not
-link to) GraphBib's PDF -> Markdown conversion pipeline and a couple
-of HTTP helpers (Crossref, Unpaywall) - the two repos can diverge
-freely from here.
-
 ```
 project-review/<vault>/<name>/   # one folder per review project
 ├── contexte.md                  # PICO, objective, question, outcomes
