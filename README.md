@@ -100,30 +100,22 @@ That's the whole loop. See "How extraction works" below for the
 template format and cell-filling rules, and `CLAUDE.md` for the vault
 convention when running several review projects at once.
 
-### The default 27-column SR set
+### Choosing your columns
 
-When you don't paste a custom column list at Step 1, the template is
-seeded from `DEFAULT_SR_COLUMNS` in `tools/extract_data.py` - 27
-fields grouped by category:
+Step 1 doesn't hand you a fixed schema to accept or reject - the agent
+**co-designs the column list with you**, one question at a time:
 
-| Category | Columns |
-|---|---|
-| Identifiers | `slug`, `first_author`, `year`, `journal`, `doi`, `country` |
-| Design | `design`, `n_total`, `n_intervention`, `n_control` |
-| Population | `age_mean`, `sex_pct_female`, `population`, `chronicity` |
-| Baseline outcome | `baseline_fm` |
-| Intervention | `intervention`, `intervention_subfamily`, `n_sessions`, `session_duration_min` |
-| Outcomes | `primary_outcome_delta`, `p_value`, `effect_size`, `confidence_interval` |
-| Safety | `adverse_events` |
-| Quality | `risk_of_bias`, `trial_registration` |
-| Free-form | `notes` |
+- Take the built-in 27-column SR set as-is (a starting point tuned for
+  clinical rehab RCTs - identifiers, design, population, intervention,
+  outcomes, safety, quality, plus a free-form notes column).
+- Walk through it category by category and keep only what's relevant
+  (`[Y/n]` per category).
+- Start blank and add columns one at a time, or paste your own list.
 
-This is a **starting point tuned for clinical rehab RCTs** (the domain
-GraphBib/TallyBib were built for - notably `baseline_fm` is the
-Fugl-Meyer motor scale), not a universal SR schema. At Step 1 you can
-take it whole, pick a category subset interactively, or paste your own
-list via `--columns` - most reviews outside that domain will want to
-swap `baseline_fm` for their own primary outcome and adjust from there.
+Whichever route you pick, the agent then asks you the extraction
+instruction for each column individually and confirms its
+interpretation before moving on - so the template always ends up
+matched to your review, not the default set.
 
 ## How extraction works
 
