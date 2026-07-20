@@ -1,0 +1,56 @@
+[project]
+name = "tallybib"
+version = "0.1.0"
+description = "Systematic-review screening (PRISMA 2020) and data-extraction agent - fork of GraphBib's extractor side."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10,<3.14"
+authors = [{ name = "Bousficam" }]
+keywords = [
+    "systematic-review", "PRISMA", "screening", "data-extraction",
+    "llm-agent", "claude-code",
+]
+
+# Core - minimum to run the screening/extraction tooling (frontmatter
+# parse, Crossref/OpenAlex lookups, CSV/xlsx table I/O).
+dependencies = [
+    "PyYAML>=6.0,<7.0",        # frontmatter parsing
+    "requests>=2.31,<3.0",     # Crossref / Unpaywall / OpenAlex / PubMed HTTP
+    "tqdm>=4.67,<5.0",         # progress bars in pdf2md/* and batch tools
+]
+
+[project.optional-dependencies]
+# PDF + EPUB → Markdown conversion pipeline (pdf2md/*), for converting
+# screened/included articles ahead of full-text screening or extraction.
+# Heavy: marker-pdf pulls in PyTorch via Surya. Skip on agent-only setups
+# where Claude Code does the conversion through its own toolchain.
+conversion = [
+    "marker-pdf>=1.0,<3.0",         # primary PDF → MD (high fidelity)
+    "pymupdf4llm>=0.0.17",          # CPU rescue when marker fails
+    "PyMuPDF>=1.24,<2.0",           # fitz - first-page extraction in enrich_frontmatter.py
+    "markitdown[all]>=0.1.5,<0.2.0", # .docx/.pptx/.xlsx/.html auto-convert + EPUB fallback engine
+]
+
+# Standalone LLM-assisted tooling that calls Claude directly (bypassing
+# Claude Code). Used by tools/extract_data.py --llm and the xlsx template
+# I/O. Most users running the agent through Claude Code don't need this
+# group for anything but --llm and openpyxl.
+#
+# litellm 1.82.7-1.82.8 were compromised in a supply-chain attack (Mar 2026).
+# Pin to >=1.83.10.
+llm = [
+    "litellm>=1.83.10",            # unified LLM client (Claude / OpenAI / Gemini)
+    "openpyxl>=3.1,<4.0",          # data-extraction template I/O (Excel)
+]
+
+# Convenience: install everything optional in one go.
+all = [
+    "tallybib[conversion,llm]",
+]
+
+[tool.poetry]
+package-mode = false
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"

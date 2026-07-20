@@ -1,0 +1,20 @@
+# Python / OS cruft
+__pycache__/
+*.py[cod]
+*.egg-info/
+.DS_Store
+.venv/
+venv/
+.cache/
+tools/.cache/
+
+# Per-thesis/book split scripts (pdf2md/Split/) are study-specific,
+# one-off code - not generalizable tooling. Same convention as GraphBib.
+pdf2md/Split/*
+
+# Extraction projects - per-user analytical artifacts: raw PDFs, CSV
+# exports, screening decisions, extraction outputs. NEVER versioned,
+# regardless of vault/project nesting depth (a gitignored directory is
+# never descended into, so everything nested is excluded too). See
+# CLAUDE.md > "Zero data in the repo".
+project-review/*

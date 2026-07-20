@@ -1,0 +1,23 @@
+# TallyBib runtime dependencies - minimal core
+# ─────────────────────────────────────────────
+# This file pins ONLY the core deps required to run the screening +
+# extraction tooling (frontmatter parse, Crossref/OpenAlex/Unpaywall
+# lookups, CSV/xlsx table I/O). For the PDF/EPUB conversion pipeline or
+# LLM-assisted extraction, use the optional extras declared in
+# pyproject.toml.
+#
+# Install options:
+#   pip install -r requirements.txt              # core only (this file)
+#   pip install -e ".[conversion]"                # + PDF/EPUB conversion
+#   pip install -e ".[llm]"                        # + --llm extraction / xlsx I/O
+#   pip install -e ".[all]"                        # everything (recommended)
+#
+# Poetry users:
+#   poetry install -E all                        # equivalent to .[all]
+#
+# Security note: litellm 1.82.7-1.82.8 were compromised in a supply-chain
+# attack (Mar 2026). The `[llm]` extra pins >=1.83.10 as safe.
+
+PyYAML>=6.0,<7.0
+requests>=2.31,<3.0
+tqdm>=4.67,<5.0
