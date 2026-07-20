@@ -35,18 +35,26 @@ pip install -r requirements.txt      # core deps
 pip install -e ".[llm]"              # + litellm/openpyxl, needed for --llm extraction
 ```
 
+Every step below has a slash-command form AND a natural-language form
+- both trigger the same command, Claude Code matches your sentence to
+the right one by its description. Use whichever you prefer; the slash
+form is exact, the natural-language form is there so you don't have
+to memorize syntax.
+
 1. **Bootstrap a project.**
 
    ```
    /extractor-init myproject
    ```
+   *or, in natural language:* "start a new review project called
+   myproject" / "create an extraction project for myproject"
 
    Interactive wizard: creates `project-review/<vault>/myproject/`, then
    walks you through `contexte.md` (review type, objective, research
    question, primary outcomes), co-designs the extraction template
-   (pick from the default 27-column SR set, a category subset, or a
-   custom list), and asks you the extraction instruction for each
-   column one at a time.
+   (pick from the default 27-column SR set - see below, a category
+   subset, or a custom list), and asks you the extraction instruction
+   for each column one at a time.
 
 2. **Add your articles.** Either drop already-converted Markdown into
    `project-review/<vault>/myproject/extraction/biblio/markdown/`, or drop
@@ -57,6 +65,10 @@ pip install -e ".[llm]"              # + litellm/openpyxl, needed for --llm extr
        project-review/<vault>/myproject/extraction/biblio/raw/ \
        project-review/<vault>/myproject/extraction/biblio/markdown/
    ```
+   *or, in natural language:* "convert the PDFs in
+   extraction/biblio/raw/ to markdown" (same trigger as
+   `docs/workflows/conversion.md`, no slash command needed - it's a
+   workflow, not a registered command).
 
    List the article slugs under "Source list" in `contexte.md` (or
    just leave them in the folder - the resolver picks up everything
@@ -67,6 +79,8 @@ pip install -e ".[llm]"              # + litellm/openpyxl, needed for --llm extr
    ```
    /extractor-table project-review/<vault>/myproject/
    ```
+   *or, in natural language:* "run the extraction for myproject" /
+   "fill the data-extraction table for project-review/<vault>/myproject/"
 
    Re-checks your column instructions for ambiguity (the comprehension
    debrief gate), then fills every cell: frontmatter -> body regex ->
@@ -85,6 +99,31 @@ pip install -e ".[llm]"              # + litellm/openpyxl, needed for --llm extr
 That's the whole loop. See "How extraction works" below for the
 template format and cell-filling rules, and `CLAUDE.md` for the vault
 convention when running several review projects at once.
+
+### The default 27-column SR set
+
+When you don't paste a custom column list at Step 1, the template is
+seeded from `DEFAULT_SR_COLUMNS` in `tools/extract_data.py` - 27
+fields grouped by category:
+
+| Category | Columns |
+|---|---|
+| Identifiers | `slug`, `first_author`, `year`, `journal`, `doi`, `country` |
+| Design | `design`, `n_total`, `n_intervention`, `n_control` |
+| Population | `age_mean`, `sex_pct_female`, `population`, `chronicity` |
+| Baseline outcome | `baseline_fm` |
+| Intervention | `intervention`, `intervention_subfamily`, `n_sessions`, `session_duration_min` |
+| Outcomes | `primary_outcome_delta`, `p_value`, `effect_size`, `confidence_interval` |
+| Safety | `adverse_events` |
+| Quality | `risk_of_bias`, `trial_registration` |
+| Free-form | `notes` |
+
+This is a **starting point tuned for clinical rehab RCTs** (the domain
+GraphBib/TallyBib were built for - notably `baseline_fm` is the
+Fugl-Meyer motor scale), not a universal SR schema. At Step 1 you can
+take it whole, pick a category subset interactively, or paste your own
+list via `--columns` - most reviews outside that domain will want to
+swap `baseline_fm` for their own primary outcome and adjust from there.
 
 ## How extraction works
 
