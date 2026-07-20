@@ -38,10 +38,10 @@ pip install -e ".[llm]"              # + litellm/openpyxl, needed for --llm extr
 1. **Bootstrap a project.**
 
    ```
-   /extractor-init mibci
+   /extractor-init myproject
    ```
 
-   Interactive wizard: creates `project-review/<vault>/mibci/`, then
+   Interactive wizard: creates `project-review/<vault>/myproject/`, then
    walks you through `contexte.md` (review type, objective, research
    question, primary outcomes), co-designs the extraction template
    (pick from the default 27-column SR set, a category subset, or a
@@ -49,13 +49,13 @@ pip install -e ".[llm]"              # + litellm/openpyxl, needed for --llm extr
    column one at a time.
 
 2. **Add your articles.** Either drop already-converted Markdown into
-   `project-review/<vault>/mibci/extraction/biblio/markdown/`, or drop
+   `project-review/<vault>/myproject/extraction/biblio/markdown/`, or drop
    PDFs into `extraction/biblio/raw/` and convert them:
 
    ```bash
    python pdf2md/pdf2md_marker.py \
-       project-review/<vault>/mibci/extraction/biblio/raw/ \
-       project-review/<vault>/mibci/extraction/biblio/markdown/
+       project-review/<vault>/myproject/extraction/biblio/raw/ \
+       project-review/<vault>/myproject/extraction/biblio/markdown/
    ```
 
    List the article slugs under "Source list" in `contexte.md` (or
@@ -65,19 +65,19 @@ pip install -e ".[llm]"              # + litellm/openpyxl, needed for --llm extr
 3. **Run the extraction.**
 
    ```
-   /extractor-table project-review/<vault>/mibci/
+   /extractor-table project-review/<vault>/myproject/
    ```
 
    Re-checks your column instructions for ambiguity (the comprehension
    debrief gate), then fills every cell: frontmatter -> body regex ->
    LLM fallback for whatever's left. Ambiguous cells are tagged
-   `À PRÉCISER` and grouped for a quick end-of-batch resolution instead
+   `TO PRECISE` and grouped for a quick end-of-batch resolution instead
    of interrupting the run.
 
 4. **Get your output.**
 
    ```
-   project-review/<vault>/mibci/extraction/output/
+   project-review/<vault>/myproject/extraction/output/
    ├── extraction-detailed.xlsx   # value + verbatim source location, for audit
    └── extraction-coded.xlsx      # canonicalized, source stripped, R/Python-ready
    ```
